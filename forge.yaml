@@ -1,13 +1,27 @@
+# Copyright 2026 Alexandre Mahdhaoui
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 name: gamesync
 
 artifactStorePath: .forge/artifact-store.yaml
 
 # Single deliverable: GameSync.exe, a windowed egui/eframe GUI app. No CLI
 # binary is shipped. forge v0.43.0 ships no native Rust build/test engines
-# beyond license-header, so every other stage wraps the cargo toolchain
+# beyond the header engine, so every other stage wraps the cargo toolchain
 # through generic-builder / generic-test-runner.
 build:
-  # License headers before formatting, formatting before everything else,
+  # File headers before formatting, formatting before everything else,
   # so lint never fails on hygiene an earlier build stage could have fixed.
   - name: license-headers
     src: ./src
